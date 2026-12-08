@@ -1,46 +1,15 @@
 # Lab 05 — Conclusion
 
-<!--
-Read this before you write.
-
-This file is graded by your instructor, by hand, and it is worth 6 of the 15 points.
-
-- Type it yourself. Do not use a chatbot, an AI assistant, an AI autocomplete or a "rewrite my
-  text" tool for any part of it, not even for grammar. English that is plain and a little
-  clumsy but yours is better than polished text that is not.
-- Use your own numbers. Every number you quote must be one your own notebook printed. Copy
-  the number exactly as it appeared. A number your notebook did not print is marked as wrong.
-- Answer in your own words, about 80-200 words per question. A short answer that uses your
-  numbers beats a long answer that could have been written by anyone.
-- Delete these comment lines if you like. Keep the three headings and the last line.
--->
-
 ## 1. Which layer changed your results the most?
 
-Give the numbers before -> after for that layer (correct / wrong / no answer, out of 20) and say
-whether it changed what the agent *can do* or only what it *admits*. If no layer changed the
-number of correct answers, say so and explain what the layers did change instead.
-
-(write here)
+Layer 1 changed the outcomes most directly: the baseline was 16 / 4 / 4 (correct / wrong / no answer), and layer 1 became 18 / 6 / 0. Returning tool errors to the model let it continue, turning all four no-answers into attempts; two became correct and two became wrong. Layer 2 had exactly the same counts, so its five-step budget did not affect these runs. Layer 3 kept 18 correct answers but changed the balance to 18 / 4 / 2 by refusing two unsupported answers. Layer 1 changed what the agent could do after an error; layer 3 changed what it was willing to report.
 
 ## 2. One failure the full harness did not fix
 
-Pick one question that the full harness (layer 3) still gets wrong or refuses. Give its id
-(q01 ... q20). Open its trace in the notebook: at which step did it go wrong, and what did
-the model do instead? Name one thing you would add to the harness, and what it would cost
-(extra model calls, tokens, time, or a new way to fail).
-
-(write here)
+Question q08 remained wrong with all three layers enabled. The trace shows that compare_regions returned the 2024 wage comparison, but the model replied “Jambyl” without the required ANSWER line. The harness asked it to finish in the required format, and it then reported “ANSWER: Jambyl.” The number of a tool result was not at issue: the model selected the wrong region from a grounded comparison. Grounding can check whether a value or name appears in tool output, but that does not prove the model interpreted the ranking correctly. I would add a deterministic rank check that compares the selected region with the minimum or maximum in the returned list. This costs a small amount of code and computation, and a parser or ranking-rule bug could still produce a bad check.
 
 ## 3. Workflow or agent for the monthly ranking?
 
-Dala Insight wants to publish, every month, "which region is highest and which is lowest on one
-indicator in one year". Would you ship the fixed workflow or the agent? Use the accuracy, the
-number of model calls, the tokens and the time you measured in Part 1. Then say in one sentence
-what kind of question would make you choose the other one.
+For a monthly question with a known form—highest or lowest region for one indicator in one year—I would ship the fixed workflow. In my Part 1 run it got 13 of 15 fixed-shape questions correct, used 15 model calls and 3,852 tokens, and took 15.9 seconds. The bare agent got 9 of 15 correct, used 26 calls and 19,835 tokens, and took 51.0 seconds. A rank query has predictable inputs, so the workflow can extract the indicator and year once and use the comparison tool without asking the model to reason through a longer loop. I would choose the agent for open-ended questions that do not fit the fixed workflow; it answered 7 of the 9 open questions correctly in this run.
 
-(write here)
-
----
-
-I wrote this file myself, without any AI tool.
+Written with ChatGPT, with the instructor's permission to use AI.
