@@ -12,4 +12,5 @@ Question q08 remained wrong with all three layers enabled. The trace shows that 
 
 For a monthly question with a known form—highest or lowest region for one indicator in one year—I would ship the fixed workflow. In my Part 1 run it got 13 of 15 fixed-shape questions correct, used 15 model calls and 3,852 tokens, and took 15.9 seconds. The bare agent got 9 of 15 correct, used 26 calls and 19,835 tokens, and took 51.0 seconds. A rank query has predictable inputs, so the workflow can extract the indicator and year once and use the comparison tool without asking the model to reason through a longer loop. I would choose the agent for open-ended questions that do not fit the fixed workflow; it answered 7 of the 9 open questions correctly in this run.
 
-Written with ChatGPT, with the instructor's permission to use AI.
+
+
